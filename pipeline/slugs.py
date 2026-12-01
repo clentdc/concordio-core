@@ -23,7 +23,11 @@ Rules (deterministic; the lock file makes them stable across data refreshes):
    bare slug, so lists and chips can tell namesakes apart.
 5. ``pipeline/slug-lock.json`` records every published id → slug. A locked slug
    never changes, even if verse counts shift on a later refresh; new entities
-   are slotted around the locked ones.
+   are slotted around the locked ones. The lock outranks rule 3: if the entity
+   locked to a bare slug is later renamed (so it leaves the group) or removed,
+   the slug stays reserved for that id and the remaining namesakes all carry
+   qualifiers. ``tests/test_data.py`` accepts a group with no bare holder only
+   in that case.
 
 Nothing here invents a link between an entity and a verse: the slug is
 derived only from the entity's own name, family links and first reference.

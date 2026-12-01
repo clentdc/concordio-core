@@ -131,10 +131,19 @@ def test_namesakes_are_told_apart():
                 assert 'dq' not in members[0], f"{kind}:{base}: qualifier on a lone name"
                 continue
             bare = [m for m in members if m['slug'] == base]
-            assert len(bare) == 1, f"{kind}:{base}: {len(bare)} entities hold the bare slug"
+            assert len(bare) <= 1, f"{kind}:{base}: {len(bare)} entities hold the bare slug"
+            if not bare:
+                # The lock outranks "the most-mentioned namesake keeps the bare slug" (pipeline/slugs.py,
+                # rule 5 over rule 3). If the entity locked to the bare slug was renamed upstream (so it
+                # left this group) or removed, the remaining namesakes must not take the slug: it stays
+                # with that id, so a link already published keeps reaching the same entity. Accept zero
+                # bare holders only in exactly that case.
+                owners = [i for i, s in load(str(LOCK_PATH))[kind].items() if s == base]
+                assert len(owners) == 1 and owners[0] not in {m['id'] for m in members}, \
+                    f"{kind}:{base}: 0 entities hold the bare slug and the lock does not reserve it for a departed entity"
             for m in members:
                 assert m.get('dq'), f"{kind}:{m['id']}: namesake without a display qualifier"
-                assert m is bare[0] or m['slug'].startswith(base + '-'), f"{kind}:{m['id']}: slug does not extend {base}"
+                assert m['slug'] == base or m['slug'].startswith(base + '-'), f"{kind}:{m['id']}: slug does not extend {base}"
 
 
 def test_pack_ids_are_accepted_tokens_without_clashing_with_slugs():

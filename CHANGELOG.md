@@ -8,6 +8,17 @@ also carries the two large interlinear packs as tarballs with a `SHA256SUMS` fil
 
 ## Unreleased
 
+### Fixed
+
+- **Weekly upstream check failed on 2026-11-23 and 2026-11-30** with `people:simon: 0 entities
+  hold the bare slug`. Upstream Theographic split the conflated record `simon_2750` and retitled
+  it "Simon (father of Judas Iscariot)" (DQ-0080, exported in `0fc17ce`), so it left the "Simon"
+  namesake group while still holding the locked slug `simon`. The pipeline was right: the slug
+  lock outranks "the most-mentioned namesake keeps the bare slug", so no remaining Simon may
+  take `simon`. `test_namesakes_are_told_apart` now accepts a namesake group with no bare-slug
+  holder only when the lock reserves that slug for an id that has left the group. No slug,
+  lock line or pipeline behaviour changed.
+
 ## 0.1.0 (2026-11-15)
 
 First tagged release.
