@@ -4,11 +4,11 @@
     {
       "id": "theographic",
       "kind": "entities",
-      "version": "3d8aa2e-full-s1",
+      "version": "4886c5a-full-s1",
       "required": true,
       "optional": false,
       "default": false,
-      "sizeBytes": 2976845,
+      "sizeBytes": 2975602,
       "license": "CC-BY-SA-4.0",
       "attribution": "Theographic Bible Metadata (Robert Rouse). https://github.com/robertrouse/theographic-bible-metadata"
     },
@@ -32,11 +32,11 @@
       "language": "en",
       "languageName": "English",
       "name": "King James Version",
-      "version": "theographic-3d8aa2e",
+      "version": "theographic-4886c5a",
       "required": false,
       "optional": true,
       "default": false,
-      "sizeBytes": 4627857,
+      "sizeBytes": 4627803,
       "license": "public-domain",
       "attribution": "King James Version (1769 Blayney edition). Public domain."
     },

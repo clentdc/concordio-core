@@ -1,5 +1,5 @@
 {
-  "fetchHash": "55a3ab2040885d9a67571ede44ca97b8af1344beca004e48fb88762698e54c8f",
+  "fetchHash": "020c001f1c65838ff148c8965c65d5840bf8abbb8c6c1ad0c77d5bb941f9473f",
   "files": {
     "verses": "verses.json"
   },
@@ -15,14 +15,14 @@
   "name": "King James Version (1769 text)",
   "requires": [],
   "schemaVersion": 1,
-  "sizeBytes": 4627857,
+  "sizeBytes": 4627803,
   "source": {
     "modifications": "Markdown-style entity links (`[Cain]([/person/cain)`) stripped to surface text. Verses rekeyed to OSIS id. Underscores and italics markers kept.",
     "revision": "theographic verses.json (verseText/richText fields); Theographic's data-source bibliography names the text 'King James Version, 1769 Cambridge Edition'; Theographic does not state its own upstream copy",
     "upstream": "https://github.com/robertrouse/theographic-bible-metadata"
   },
-  "sourceRef": "3d8aa2e",
+  "sourceRef": "4886c5a",
   "textDir": "ltr",
   "verseCount": 31102,
-  "version": "theographic-3d8aa2e"
+  "version": "theographic-4886c5a"
 }
