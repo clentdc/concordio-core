@@ -3,12 +3,12 @@
   "counts": {
     "books": 66,
     "chapters": 1189,
-    "events": 490,
-    "people": 3067,
+    "events": 501,
+    "people": 3068,
     "places": 1296,
     "verses": 31102
   },
-  "fetchHash": "baa46caf5ea6494fe8df561b393c50230f9da722187a5143bffdbbcf39a6e00e",
+  "fetchHash": "3172fb441df94868487b7d4bc755b045a2c802eaab5654b2c50106ec1e98ff84",
   "files": {
     "books": "books.json",
     "chapters": "chapters.json",
@@ -29,12 +29,12 @@
   "name": "Theographic Bible Metadata",
   "requires": [],
   "schemaVersion": 1,
-  "sizeBytes": 2976845,
+  "sizeBytes": 2975602,
   "source": {
     "modifications": "Books, chapters, people, places, events compacted; verse ids rekeyed to OSIS; entity ids slugified; family/place links rewritten to the new ids; Easton's excerpts carried in full, whitespace-normalised; unique URL slugs and namesake qualifiers added (pipeline/slugs.py).",
-    "revision": "3d8aa2e",
+    "revision": "4886c5a",
     "upstream": "https://github.com/robertrouse/theographic-bible-metadata"
   },
-  "sourceRef": "3d8aa2e",
-  "version": "3d8aa2e-full-s1"
+  "sourceRef": "4886c5a",
+  "version": "4886c5a-full-s1"
 }
